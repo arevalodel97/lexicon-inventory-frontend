@@ -1,0 +1,14 @@
+{
+  "TITLE": "Categories",
+  "CREATE_TITLE": "Create Category",
+  "EDIT_TITLE": "Edit Category",
+  "NAME": "Name",
+  "DESCRIPTION": "Description",
+  "PRODUCT_COUNT": "Products",
+  "IS_ACTIVE": "Active",
+  "DELETE_CONFIRM": "Are you sure you want to delete this category?",
+  "CREATE_SUCCESS": "Category created successfully",
+  "UPDATE_SUCCESS": "Category updated successfully",
+  "DELETE_SUCCESS": "Category deleted successfully",
+  "TOGGLE_SUCCESS": "Category status changed successfully"
+}

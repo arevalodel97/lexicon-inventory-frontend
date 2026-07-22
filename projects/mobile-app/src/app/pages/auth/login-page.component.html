@@ -1,0 +1,35 @@
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <div class="login-header">
+      <h1>{{ 'common.APP_NAME' | translate }}</h1>
+      <p>{{ 'mobile.WELCOME' | translate }}</p>
+    </div>
+
+    @if (errorMessage()) {
+      <ion-text color="danger" class="error-text">
+        <p>{{ errorMessage()! | translate }}</p>
+      </ion-text>
+    }
+
+    <form (ngSubmit)="login()">
+      <ion-item>
+        <ion-icon name="person-outline" slot="start" />
+        <ion-input [(ngModel)]="username" name="username" [label]="'auth.USERNAME' | translate" [placeholder]="'auth.USERNAME_PLACEHOLDER' | translate" type="text" required />
+      </ion-item>
+
+      <ion-item>
+        <ion-icon name="lock-closed-outline" slot="start" />
+        <ion-input [(ngModel)]="password" name="password" [label]="'auth.PASSWORD' | translate" [placeholder]="'auth.PASSWORD_PLACEHOLDER' | translate" [type]="showPassword() ? 'text' : 'password'" required />
+        <ion-button slot="end" fill="clear" (click)="showPassword.set(!showPassword())">
+          <ion-icon [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'" slot="icon-only" />
+        </ion-button>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" [disabled]="isSubmitting() || !username() || !password()" class="login-button">
+        @if (isSubmitting()) { <ion-spinner name="dots" slot="start" /> }
+        <ion-icon name="log-in-outline" slot="start" />
+        {{ 'auth.LOGIN_BUTTON' | translate }}
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

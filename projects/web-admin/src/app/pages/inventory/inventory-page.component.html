@@ -1,0 +1,119 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <h2>{{ 'inventory.TITLE' | translate }}</h2>
+    <div class="header-actions">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>{{ 'inventory.STATUS' | translate }}</mat-label>
+        <mat-select [(ngModel)]="statusFilter" (selectionChange)="load()">
+          <mat-option value="">Todos</mat-option>
+          <mat-option value="PENDING">{{ 'inventory.STATUS_PENDING' | translate }}</mat-option>
+          <mat-option value="CONFIRMED">{{ 'inventory.STATUS_CONFIRMED' | translate }}</mat-option>
+          <mat-option value="CANCELLED">{{ 'inventory.STATUS_CANCELLED' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>{{ 'inventory.MOVEMENT_TYPE' | translate }}</mat-label>
+        <mat-select [(ngModel)]="typeFilter" (selectionChange)="load()">
+          <mat-option value="">Todos</mat-option>
+          <mat-option value="INBOUND">{{ 'inventory.INBOUND' | translate }}</mat-option>
+          <mat-option value="OUTBOUND">{{ 'inventory.OUTBOUND' | translate }}</mat-option>
+          <mat-option value="RETURN">{{ 'inventory.RETURN' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      @if (authStore.hasPermission('INVENTORY_CREATE')) {
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          {{ 'inventory.NEW_MOVEMENT' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (list().data.status === 'loading') {
+    <mat-progress-bar mode="indeterminate" class="loading-bar" />
+  }
+
+  <div class="table-container">
+    <table mat-table [dataSource]="list().data.data ?? []" matSort (matSortChange)="onSortChange($event)">
+      <ng-container matColumnDef="productName">
+        <th mat-header-cell *matHeaderCellDef>{{ 'products.NAME' | translate }}</th>
+        <td mat-cell *matCellDef="let row">
+          <a [routerLink]="['/inventory', row.publicId]" class="table-link">{{ row.productName }}</a>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="movementType">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.MOVEMENT_TYPE' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ 'inventory.' + row.movementType | translate }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="quantity">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="quantity">{{ 'inventory.QUANTITY' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.quantity }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.STATUS' | translate }}</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="status-chip" [ngClass]="getStatusClass(row.status)">
+            {{ 'inventory.STATUS_' + row.status | translate }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="referenceNumber">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.REFERENCE_NUMBER' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.referenceNumber || '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="createdAt">{{ 'products.CREATED_AT' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.createdAt | date:'short' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.ACTIONS' | translate }}</th>
+        <td mat-cell *matCellDef="let row">
+          <a mat-icon-button [routerLink]="['/inventory', row.publicId]" matTooltip="{{ 'common.VIEW' | translate }}">
+            <mat-icon>visibility</mat-icon>
+          </a>
+          @if (row.status === 'PENDING') {
+            @if (authStore.hasPermission('INVENTORY_CONFIRM')) {
+              <button mat-icon-button matTooltip="{{ 'inventory.CONFIRM' | translate }}" (click)="confirmMovement(row.publicId)">
+                <mat-icon>check_circle</mat-icon>
+              </button>
+            }
+            @if (authStore.hasPermission('INVENTORY_CANCEL')) {
+              <button mat-icon-button matTooltip="{{ 'inventory.CANCEL' | translate }}" (click)="cancelMovement(row.publicId)">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            }
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+          <div class="empty-state">
+            <mat-icon>swap_horiz</mat-icon>
+            <p>{{ 'common.NO_DATA' | translate }}</p>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="list().pagination.totalElements"
+    [pageSize]="list().pagination.size"
+    [pageIndex]="list().pagination.page"
+    [pageSizeOptions]="[10, 20, 50, 100]"
+    (page)="onPageChange($event)"
+    showFirstLastButtons
+  />
+</div>

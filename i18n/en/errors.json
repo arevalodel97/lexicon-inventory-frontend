@@ -1,0 +1,21 @@
+{
+  "GENERIC": "An unexpected error occurred",
+  "NETWORK": "Connection error. Check your internet connection.",
+  "SERVER": "Server error. Please try again later.",
+  "UNAUTHORIZED": "Unauthorized. Please sign in again.",
+  "FORBIDDEN": "You do not have permission to perform this action.",
+  "NOT_FOUND": "The requested resource was not found.",
+  "VALIDATION_ERROR": "Validation error. Check the marked fields.",
+  "AUTHENTICATION_ERROR": "Authentication error.",
+  "AUTHENTICATION_REQUIRED": "You must sign in to access.",
+  "ACCESS_DENIED": "Access denied.",
+  "RESOURCE_NOT_FOUND": "Resource not found.",
+  "USERNAME_TAKEN": "Username is already taken.",
+  "EMAIL_TAKEN": "Email is already registered.",
+  "INSUFFICIENT_STOCK": "Insufficient stock to perform the operation.",
+  "INVALID_MOVEMENT_STATUS": "Movement is not in a valid status.",
+  "INVALID_MOVEMENT_TYPE": "Invalid movement type.",
+  "INTERNAL_ERROR": "Internal server error.",
+  "CONFLICT": "Conflict. The resource already exists.",
+  "REFRESH_FAILED": "Could not refresh session. Please sign in again."
+}

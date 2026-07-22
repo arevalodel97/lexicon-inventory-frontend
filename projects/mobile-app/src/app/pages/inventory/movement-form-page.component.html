@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="['/home']">
+        <ion-icon name="arrow-back-outline" slot="icon-only" />
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'inventory.NEW_MOVEMENT' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (errorMessage()) {
+    <ion-text color="danger" class="message"><p>{{ errorMessage()! | translate }}</p></ion-text>
+  }
+  @if (successMessage()) {
+    <ion-text color="success" class="message"><p>{{ successMessage()! | translate }}</p></ion-text>
+  }
+
+  <form (ngSubmit)="submit()">
+    <ion-item>
+      <ion-select [(ngModel)]="productPublicId" name="productPublicId" [label]="'products.NAME' | translate" placeholder="{{ 'products.NAME' | translate }}">
+        @for (p of products(); track p.publicId) {
+          <ion-select-option [value]="p.publicId">{{ p.name }} ({{ p.sku }})</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-select [(ngModel)]="movementType" name="movementType" [label]="'inventory.MOVEMENT_TYPE' | translate">
+        @for (t of movementTypes; track t) {
+          <ion-select-option [value]="t">{{ 'inventory.' + t | translate }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-input [(ngModel)]="quantity" name="quantity" type="number" min="1" [label]="'inventory.QUANTITY' | translate" placeholder="0" required />
+    </ion-item>
+
+    @if (selectedProduct()) {
+      <ion-item>
+        <ion-label>{{ 'inventory.PRODUCT_PRICE' | translate }}</ion-label>
+        <ion-note slot="end">{{ selectedProduct()!.unitPrice | currency }}</ion-note>
+      </ion-item>
+    }
+
+    <ion-item lines="none">
+      <ion-checkbox [(ngModel)]="overridePrice" name="overridePrice">
+        {{ 'inventory.OVERRIDE_PRICE' | translate }}
+      </ion-checkbox>
+    </ion-item>
+
+    @if (overridePrice()) {
+      <ion-item>
+        <ion-input [(ngModel)]="unitPrice" name="unitPrice" type="number" min="0" step="0.01" [label]="'products.UNIT_PRICE' | translate" placeholder="0.00" />
+      </ion-item>
+    }
+
+    <ion-item>
+      <ion-input [(ngModel)]="referenceNumber" name="referenceNumber" type="text" [label]="'inventory.REFERENCE_NUMBER' | translate" />
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea [(ngModel)]="notes" name="notes" [label]="'inventory.NOTES' | translate" rows="3" />
+    </ion-item>
+
+    <ion-text color="medium" class="info-text">
+      <p>{{ 'inventory.MOVEMENT_PENDING_NOTE' | translate }}</p>
+    </ion-text>
+
+    <ion-button expand="block" type="submit" [disabled]="isSubmitting() || !productPublicId() || quantity() <= 0" class="submit-button">
+      @if (isSubmitting()) { <ion-spinner name="dots" slot="start" /> }
+      <ion-icon name="save-outline" slot="start" />
+      {{ 'common.SAVE' | translate }}
+    </ion-button>
+  </form>
+</ion-content>

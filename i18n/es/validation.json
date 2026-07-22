@@ -1,0 +1,14 @@
+{
+  "REQUIRED": "Este campo es requerido",
+  "MIN_LENGTH": "Debe tener al menos {{min}} caracteres",
+  "MAX_LENGTH": "Debe tener máximo {{max}} caracteres",
+  "EMAIL": "Debe ser un correo electrónico válido",
+  "MIN": "Debe ser mayor o igual a {{min}}",
+  "MAX": "Debe ser menor o igual a {{max}}",
+  "PATTERN": "El formato no es válido",
+  "PASSWORDS_MISMATCH": "Las contraseñas no coinciden",
+  "USERNAME_MIN_LENGTH": "El usuario debe tener al menos 3 caracteres",
+  "PASSWORD_MIN_LENGTH": "La contraseña debe tener al menos 8 caracteres",
+  "QUANTITY_POSITIVE": "La cantidad debe ser mayor a 0",
+  "UNIT_PRICE_NON_NEGATIVE": "El precio no puede ser negativo"
+}

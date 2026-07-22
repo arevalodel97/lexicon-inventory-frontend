@@ -1,0 +1,14 @@
+{
+  "TITLE": "Categorías",
+  "CREATE_TITLE": "Crear Categoría",
+  "EDIT_TITLE": "Editar Categoría",
+  "NAME": "Nombre",
+  "DESCRIPTION": "Descripción",
+  "PRODUCT_COUNT": "Productos",
+  "IS_ACTIVE": "Activo",
+  "DELETE_CONFIRM": "¿Está seguro de eliminar esta categoría?",
+  "CREATE_SUCCESS": "Categoría creada exitosamente",
+  "UPDATE_SUCCESS": "Categoría actualizada exitosamente",
+  "DELETE_SUCCESS": "Categoría eliminada exitosamente",
+  "TOGGLE_SUCCESS": "Estado de categoría cambiado exitosamente"
+}

@@ -1,0 +1,75 @@
+<div class="page-wrapper">
+  <button mat-button [routerLink]="['/inventory']" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'common.BACK' | translate }}
+  </button>
+
+  @if (detail().data.status === 'loading') {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (detail().data.status === 'success' && detail().data.data; as movement) {
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <mat-card-title>{{ 'inventory.MOVEMENT_DETAIL' | translate }}</mat-card-title>
+        <mat-card-subtitle>{{ movement.referenceNumber || movement.publicId }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="detail-section">
+          <div class="detail-row">
+            <span class="detail-label">{{ 'products.NAME' | translate }}</span>
+            <span>{{ movement.productName }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'inventory.MOVEMENT_TYPE' | translate }}</span>
+            <span>{{ 'inventory.' + movement.movementType | translate }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'inventory.QUANTITY' | translate }}</span>
+            <span>{{ movement.quantity }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'products.UNIT_PRICE' | translate }}</span>
+            <span>{{ movement.unitPrice | number:'1.2-2' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'common.STATUS' | translate }}</span>
+            <span class="status-chip" [class.status-confirmed]="movement.status === 'CONFIRMED'" [class.status-pending]="movement.status === 'PENDING'" [class.status-cancelled]="movement.status === 'CANCELLED'">
+              {{ 'inventory.STATUS_' + movement.status | translate }}
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'inventory.REFERENCE_NUMBER' | translate }}</span>
+            <span>{{ movement.referenceNumber || '-' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'inventory.NOTES' | translate }}</span>
+            <span>{{ movement.notes || '-' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'inventory.PERFORMED_BY' | translate }}</span>
+            <span>{{ movement.performedByName }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'products.CREATED_AT' | translate }}</span>
+            <span>{{ movement.createdAt | date:'medium' }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+      @if (movement.status === 'PENDING') {
+        <mat-card-actions align="end">
+          @if (authStore.hasPermission('INVENTORY_CONFIRM')) {
+            <button mat-raised-button color="primary" (click)="confirm()">
+              {{ 'inventory.CONFIRM' | translate }}
+            </button>
+          }
+          @if (authStore.hasPermission('INVENTORY_CANCEL')) {
+            <button mat-stroked-button color="warn" (click)="cancelMovement()">
+              {{ 'inventory.CANCEL' | translate }}
+            </button>
+          }
+        </mat-card-actions>
+      }
+    </mat-card>
+  }
+</div>

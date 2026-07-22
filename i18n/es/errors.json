@@ -1,0 +1,21 @@
+{
+  "GENERIC": "Ocurrió un error inesperado",
+  "NETWORK": "Error de conexión. Verifique su conexión a internet.",
+  "SERVER": "Error del servidor. Intente nuevamente más tarde.",
+  "UNAUTHORIZED": "No autorizado. Inicie sesión nuevamente.",
+  "FORBIDDEN": "No tiene permisos para realizar esta acción.",
+  "NOT_FOUND": "El recurso solicitado no fue encontrado.",
+  "VALIDATION_ERROR": "Error de validación. Revise los campos marcados.",
+  "AUTHENTICATION_ERROR": "Error de autenticación.",
+  "AUTHENTICATION_REQUIRED": "Debe iniciar sesión para acceder.",
+  "ACCESS_DENIED": "Acceso denegado.",
+  "RESOURCE_NOT_FOUND": "Recurso no encontrado.",
+  "USERNAME_TAKEN": "El nombre de usuario ya está en uso.",
+  "EMAIL_TAKEN": "El correo electrónico ya está registrado.",
+  "INSUFFICIENT_STOCK": "Stock insuficiente para realizar la operación.",
+  "INVALID_MOVEMENT_STATUS": "El movimiento no está en un estado válido.",
+  "INVALID_MOVEMENT_TYPE": "Tipo de movimiento inválido.",
+  "INTERNAL_ERROR": "Error interno del servidor.",
+  "CONFLICT": "Conflicto. El recurso ya existe.",
+  "REFRESH_FAILED": "No se pudo renovar la sesión. Inicie sesión nuevamente."
+}

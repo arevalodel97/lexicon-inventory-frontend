@@ -1,0 +1,103 @@
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px);
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f7ff 0%, #faf9ff 40%, #f5f5f5 100%);
+}
+
+.register-card {
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+mat-card-header {
+  justify-content: center;
+  padding: 24px 24px 0 !important;
+}
+
+mat-card-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--mat-sys-on-surface);
+}
+
+mat-card-content {
+  padding: 8px 24px 0 !important;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+@media (max-width: 500px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+
+  &::before {
+    content: 'error_outline';
+    font-family: 'Material Icons';
+    font-size: 20px;
+  }
+}
+
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+
+  &::before {
+    content: 'check_circle_outline';
+    font-family: 'Material Icons';
+    font-size: 20px;
+  }
+}
+
+mat-card-actions {
+  padding: 0 24px 20px !important;
+  justify-content: center !important;
+
+  a {
+    font-weight: 500;
+  }
+}
+
+button[type="submit"] {
+  height: 44px;
+  font-size: 15px;
+}

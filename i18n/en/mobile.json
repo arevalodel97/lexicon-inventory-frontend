@@ -1,0 +1,11 @@
+{
+  "WELCOME": "Inventory Operations",
+  "HOME": "Home",
+  "SCAN": "Scan",
+  "MOVEMENTS": "Movements",
+  "BARCODE_LOOKUP": "Barcode Lookup",
+  "NEW_MOVEMENT": "New Movement",
+  "PRODUCT_FOUND": "Product found",
+  "PRODUCT_NOT_FOUND": "Product not found",
+  "SCAN_BARCODE": "Scan Barcode"
+}

@@ -1,0 +1,14 @@
+{
+  "TITLE": "Roles",
+  "CREATE_TITLE": "Crear Rol",
+  "CREATE_ROLE": "Crear Rol",
+  "EDIT_TITLE": "Editar Rol",
+  "DETAIL_TITLE": "Detalle de Rol",
+  "NAME": "Nombre del Rol",
+  "DESCRIPTION": "Descripción",
+  "PERMISSIONS": "Permisos",
+  "SELECT_PERMISSIONS": "Seleccionar Permisos",
+  "CREATE_SUCCESS": "Rol creado exitosamente",
+  "UPDATE_SUCCESS": "Rol actualizado exitosamente",
+  "DELETE_SUCCESS": "Rol eliminado exitosamente"
+}

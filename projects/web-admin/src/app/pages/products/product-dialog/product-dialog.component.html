@@ -1,0 +1,70 @@
+<h2 mat-dialog-title>
+  {{ isEditing ? ('common.EDIT' | translate) : ('products.CREATE' | translate) }}
+</h2>
+
+<mat-dialog-content>
+  @if (isSubmitting()) {
+    <mat-progress-bar mode="indeterminate" class="loading-bar" />
+  }
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'products.NAME' | translate }}</mat-label>
+    <input matInput type="text" [(ngModel)]="name" required />
+  </mat-form-field>
+
+  @if (!isEditing) {
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'products.SKU' | translate }}</mat-label>
+      <input matInput type="text" [(ngModel)]="sku" required />
+    </mat-form-field>
+  }
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'products.BARCODE' | translate }}</mat-label>
+    <input matInput type="text" [(ngModel)]="barcode" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'products.DESCRIPTION' | translate }}</mat-label>
+    <textarea matInput rows="2" [(ngModel)]="description" required></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'products.CATEGORY' | translate }}</mat-label>
+    <mat-select [(ngModel)]="categoryPublicId" required>
+      @for (cat of categories(); track cat.publicId) {
+        <mat-option [value]="cat.publicId">{{ cat.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'products.UNIT_OF_MEASURE' | translate }}</mat-label>
+      <mat-select [(ngModel)]="unitOfMeasure">
+        <mat-option value="UNITS">UNITS</mat-option>
+        <mat-option value="KILOGRAMS">KILOGRAMS</mat-option>
+        <mat-option value="LITERS">LITERS</mat-option>
+        <mat-option value="METERS">METERS</mat-option>
+        <mat-option value="PACKAGES">PACKAGES</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'products.SALE_PRICE' | translate }}</mat-label>
+      <input matInput type="number" [(ngModel)]="unitPrice" min="0" step="0.01" required />
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'products.MINIMUM_STOCK' | translate }}</mat-label>
+    <input matInput type="number" [(ngModel)]="minimumStock" min="0" required />
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>{{ 'common.CANCEL' | translate }}</button>
+  <button mat-raised-button color="primary" [disabled]="isSubmitting() || !name() || !barcode() || !description() || !categoryPublicId() || !unitPrice() || !minimumStock() || (!isEditing && !sku())" (click)="submit()">
+    {{ 'common.SAVE' | translate }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'common.APP_NAME_SHORT' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/barcode']">
+        <ion-icon name="scan-outline" slot="icon-only" />
+      </ion-button>
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline" slot="icon-only" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2 class="section-title">{{ 'inventory.MOVEMENTS' | translate }}</h2>
+
+  @if (list().data.status === 'loading') {
+    <ion-spinner class="centered-spinner" />
+  }
+
+  @if (list().data.status === 'success' && (!list().data.data || list().data.data?.length === 0)) {
+    <ion-text color="medium" class="centered-text">
+      <p>{{ 'common.NO_DATA' | translate }}</p>
+    </ion-text>
+  }
+
+  @if (list().data.status === 'success' && list().data.data?.length) {
+    <ion-list>
+      @for (movement of list().data.data; track movement.publicId) {
+        <ion-item>
+          <ion-icon name="reader-outline" slot="start" />
+          <ion-label>
+            <h3>{{ movement.productName }}</h3>
+            <p>{{ 'inventory.' + movement.movementType | translate }} — {{ movement.quantity }} unid.</p>
+          </ion-label>
+          <ion-note slot="end" [color]="getStatusColor(movement.status)">
+            {{ 'inventory.STATUS_' + movement.status | translate }}
+          </ion-note>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  @if (authFacade.hasPermission('INVENTORY_CREATE')) {
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button [routerLink]="['/movement/new']">
+        <ion-icon name="add-outline" />
+      </ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>

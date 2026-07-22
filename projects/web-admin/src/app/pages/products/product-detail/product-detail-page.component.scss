@@ -1,0 +1,57 @@
+.page-wrapper {
+  width: 100%;
+  max-width: 960px;
+}
+
+.back-button {
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.detail-card {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.detail-section {
+  padding: 16px 0;
+
+  h4 {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mat-sys-on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.detail-label {
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.low-stock {
+  color: var(--color-error);
+  font-weight: 700;
+
+  &::after {
+    content: ' warning';
+    font-family: 'Material Icons';
+    font-size: 16px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+}

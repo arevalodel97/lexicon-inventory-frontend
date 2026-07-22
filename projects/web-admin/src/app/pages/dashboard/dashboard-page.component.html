@@ -1,0 +1,134 @@
+<div class="dashboard-page">
+  <div class="page-header">
+    <h2 class="page-title">{{ 'dashboard.TITLE' | translate }}</h2>
+    <mat-form-field appearance="outline" class="time-range-field">
+      <mat-label>{{ 'dashboard.TIME_RANGE' | translate }}</mat-label>
+      <mat-select [ngModel]="timeRange()" (ngModelChange)="onTimeRangeChange($event)">
+        @for (opt of timeRangeOptions; track opt) {
+          <mat-option [value]="opt">{{ 'dashboard.TIME_RANGE_' + opt | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (state().summary.status === 'error') {
+    <div class="error-banner">
+      <mat-icon>error</mat-icon>
+      <span>{{ state().summary.error | translate }}</span>
+    </div>
+  }
+
+  @if (state().summary.status === 'loading') {
+    <mat-progress-bar mode="indeterminate" class="loading-bar" />
+  }
+
+  <div class="summary-cards">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="card-icon products-icon">
+          <mat-icon>inventory_2</mat-icon>
+        </div>
+        <div class="card-value">{{ state().summary.data?.totalProducts ?? '-' }}</div>
+        <div class="card-label">{{ 'dashboard.TOTAL_PRODUCTS' | translate }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="card-icon active-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="card-value">{{ state().summary.data?.activeProducts ?? '-' }}</div>
+        <div class="card-label">{{ 'dashboard.ACTIVE_PRODUCTS' | translate }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card warning">
+      <mat-card-content>
+        <div class="card-icon low-stock-icon">
+          <mat-icon>warning</mat-icon>
+        </div>
+        <div class="card-value">{{ state().summary.data?.lowStockProducts ?? '-' }}</div>
+        <div class="card-label">{{ 'dashboard.LOW_STOCK_PRODUCTS' | translate }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="card-icon categories-icon">
+          <mat-icon>category</mat-icon>
+        </div>
+        <div class="card-value">{{ state().summary.data?.totalCategories ?? '-' }}</div>
+        <div class="card-label">{{ 'dashboard.TOTAL_CATEGORIES' | translate }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="card-icon movements-icon">
+          <mat-icon>swap_horiz</mat-icon>
+        </div>
+        <div class="card-value">{{ state().summary.data?.totalMovements ?? '-' }}</div>
+        <div class="card-label">{{ 'dashboard.MOVEMENTS_TODAY' | translate }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="card-icon value-icon">
+          <mat-icon>attach_money</mat-icon>
+        </div>
+        <div class="card-value">{{ state().summary.data ? formatCurrency(state().summary.data!.totalInventoryValue) : '-' }}</div>
+        <div class="card-label">{{ 'dashboard.INVENTORY_VALUE' | translate }}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <h3 class="section-title">{{ 'dashboard.LOW_STOCK_ALERTS' | translate }}</h3>
+
+  @if (state().lowStockAlerts.status === 'loading') {
+    <mat-progress-bar mode="indeterminate" class="loading-bar" />
+  }
+
+  @if (state().lowStockAlerts.status === 'success' && state().lowStockAlerts.data?.length === 0) {
+    <p class="empty-message">{{ 'common.NO_DATA' | translate }}</p>
+  }
+
+  @if (state().lowStockAlerts.status === 'success' && state().lowStockAlerts.data?.length) {
+    <table mat-table [dataSource]="state().lowStockAlerts.data ?? []" class="alerts-table">
+      <ng-container matColumnDef="productName">
+        <th mat-header-cell *matHeaderCellDef>{{ 'products.NAME' | translate }}</th>
+        <td mat-cell *matCellDef="let alert">{{ alert.productName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="sku">
+        <th mat-header-cell *matHeaderCellDef>{{ 'products.SKU' | translate }}</th>
+        <td mat-cell *matCellDef="let alert">{{ alert.sku }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="currentStock">
+        <th mat-header-cell *matHeaderCellDef>{{ 'inventory.CURRENT_STOCK' | translate }}</th>
+        <td mat-cell *matCellDef="let alert">
+          <span class="low-stock-value">{{ alert.currentStock }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="minimumStock">
+        <th mat-header-cell *matHeaderCellDef>{{ 'products.MINIMUM_STOCK' | translate }}</th>
+        <td mat-cell *matCellDef="let alert">{{ alert.minimumStock }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.ACTIONS' | translate }}</th>
+        <td mat-cell *matCellDef="let alert">
+          <button mat-icon-button [routerLink]="['/products', alert.productPublicId]" matTooltip="{{ 'common.VIEW' | translate }}">
+            <mat-icon>visibility</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  }
+</div>

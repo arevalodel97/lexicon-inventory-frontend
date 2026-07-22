@@ -1,0 +1,35 @@
+.page-wrapper {
+  width: 100%;
+  max-width: 960px;
+}
+
+.back-button {
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.detail-card {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.detail-section {
+  padding: 16px 0;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.detail-label {
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant);
+}

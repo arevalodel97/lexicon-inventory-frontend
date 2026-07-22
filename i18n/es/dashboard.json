@@ -1,0 +1,23 @@
+{
+  "TITLE": "Dashboard",
+  "WELCOME": "Bienvenido a Lexicon Inventory",
+  "TOTAL_PRODUCTS": "Total Productos",
+  "ACTIVE_PRODUCTS": "Productos Activos",
+  "LOW_STOCK_PRODUCTS": "Productos con Stock Bajo",
+  "TOTAL_CATEGORIES": "Categorías",
+  "MOVEMENTS_TODAY": "Movimientos",
+  "TOTAL_MOVEMENTS_TODAY": "Movimientos",
+  "TIME_RANGE": "Período",
+  "TIME_RANGE_24h": "Últimas 24 horas",
+  "TIME_RANGE_7d": "Últimos 7 días",
+  "TIME_RANGE_30d": "Últimos 30 días",
+  "TIME_RANGE_90d": "Últimos 90 días",
+  "INVENTORY_VALUE": "Valor Total Inventario",
+  "TOTAL_INVENTORY_VALUE": "Valor Total Inventario",
+  "LOW_STOCK_ALERTS": "Alertas de Stock Bajo",
+  "NO_ALERTS": "Sin alertas de stock bajo",
+  "VIEW_PRODUCT": "Ver Producto",
+  "STOCK": "Stock",
+  "MINIMUM": "Mínimo",
+  "REFRESH": "Actualizar"
+}

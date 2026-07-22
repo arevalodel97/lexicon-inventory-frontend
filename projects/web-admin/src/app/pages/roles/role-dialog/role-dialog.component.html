@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>{{ isEditing ? ('common.EDIT' | translate) : ('roles.CREATE_ROLE' | translate) }}</h2>
+<mat-dialog-content>
+  @if (isSubmitting()) { <mat-progress-bar mode="indeterminate" class="loading-bar" /> }
+  @if (!isEditing) { <mat-form-field appearance="outline" class="full-width"><mat-label>{{ 'roles.NAME' | translate }}</mat-label><input matInput [(ngModel)]="name" required /></mat-form-field> }
+  <mat-form-field appearance="outline" class="full-width"><mat-label>{{ 'roles.DESCRIPTION' | translate }}</mat-label><textarea matInput rows="3" [(ngModel)]="description"></textarea></mat-form-field>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'permissions.TITLE' | translate }}</mat-label>
+    <mat-select [(ngModel)]="permissionIds" multiple>
+      @for (p of permissions(); track p.publicId) { <mat-option [value]="p.publicId">{{ p.name }}</mat-option> }
+    </mat-select>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>{{ 'common.CANCEL' | translate }}</button>
+  <button mat-raised-button color="primary" [disabled]="isSubmitting() || !name()" (click)="submit()">{{ 'common.SAVE' | translate }}</button>
+</mat-dialog-actions>

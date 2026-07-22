@@ -1,0 +1,7 @@
+.message { display: block; text-align: center; }
+.message p { padding: 12px; border-radius: 8px; }
+.message ion-text[color="danger"] p { background: var(--ion-color-danger-tint); }
+.message ion-text[color="success"] p { background: var(--ion-color-success-tint); }
+ion-item { margin-bottom: 8px; }
+.info-text { display: block; margin: 16px 0; text-align: center; font-size: 14px; }
+.submit-button { margin-top: 24px; }

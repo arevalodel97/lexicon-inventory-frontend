@@ -1,0 +1,157 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "paths": {
+      "api-client": ["./dist/api-client"],
+      "api-contracts": ["./dist/api-contracts"],
+      "auth": ["./dist/auth"],
+      "categories": ["./dist/categories"],
+      "core": ["./dist/core"],
+      "dashboard": ["./dist/dashboard"],
+      "i18n": ["./dist/i18n"],
+      "inventory": ["./dist/inventory"],
+      "permissions": ["./dist/permissions"],
+      "products": ["./dist/products"],
+      "realtime": ["./dist/realtime"],
+      "roles": ["./dist/roles"],
+      "shared": ["./dist/shared"],
+      "testing": ["./dist/testing"],
+      "ui": ["./dist/ui"],
+      "users": ["./dist/users"]
+    },
+    "strict": true,
+    "noImplicitOverride": true,
+    "noImplicitAny": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": false,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/web-admin/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/web-admin/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/mobile-app/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/mobile-app/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/core/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/core/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shared/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shared/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/api-contracts/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/api-contracts/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/api-client/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/api-client/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/auth/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/auth/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/users/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/users/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/roles/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/roles/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/permissions/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/permissions/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/categories/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/categories/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/products/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/products/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/inventory/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/inventory/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/dashboard/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/dashboard/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/realtime/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/realtime/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/i18n/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/i18n/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ui/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/testing/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/testing/tsconfig.spec.json"
+    }
+  ]
+}

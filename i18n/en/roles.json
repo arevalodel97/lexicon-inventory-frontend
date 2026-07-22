@@ -1,0 +1,14 @@
+{
+  "TITLE": "Roles",
+  "CREATE_TITLE": "Create Role",
+  "CREATE_ROLE": "Create Role",
+  "EDIT_TITLE": "Edit Role",
+  "DETAIL_TITLE": "Role Detail",
+  "NAME": "Role Name",
+  "DESCRIPTION": "Description",
+  "PERMISSIONS": "Permissions",
+  "SELECT_PERMISSIONS": "Select Permissions",
+  "CREATE_SUCCESS": "Role created successfully",
+  "UPDATE_SUCCESS": "Role updated successfully",
+  "DELETE_SUCCESS": "Role deleted successfully"
+}

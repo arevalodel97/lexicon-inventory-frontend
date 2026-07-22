@@ -1,0 +1,15 @@
+.page-wrapper h2 {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+}
+
+.perm-code {
+  background: rgba(0, 0, 0, 0.04);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', monospace;
+}

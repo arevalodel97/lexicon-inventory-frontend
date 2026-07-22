@@ -1,0 +1,94 @@
+<div class="page-wrapper">
+  <div class="page-header">
+    <h2>{{ 'categories.TITLE' | translate }}</h2>
+    <div class="header-actions">
+      @if (authStore.hasPermission('CATEGORY_CREATE')) {
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          {{ 'common.CREATE' | translate }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (list().data.status === 'loading') {
+    <mat-progress-bar mode="indeterminate" class="loading-bar" />
+  }
+
+  @if (list().data.status === 'error') {
+    <div class="error-banner">
+      <mat-icon>error</mat-icon>
+      <span>{{ list().data.error! | translate }}</span>
+    </div>
+  }
+
+  <div class="table-container">
+    <table mat-table [dataSource]="list().data.data ?? []" matSort (matSortChange)="onSortChange($event)" class="mat-elevation-z1">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="name">{{ 'categories.NAME' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>{{ 'categories.DESCRIPTION' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.description || '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="productCount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header="productCount">{{ 'categories.PRODUCT_COUNT' | translate }}</th>
+        <td mat-cell *matCellDef="let row">{{ row.productCount }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="isActive">
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.STATUS' | translate }}</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="status-chip" [class.active]="row.isActive" [class.inactive]="!row.isActive">
+            {{ row.isActive ? ('common.ACTIVE' | translate) : ('common.INACTIVE' | translate) }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>{{ 'common.ACTIONS' | translate }}</th>
+        <td mat-cell *matCellDef="let row">
+          @if (authStore.hasPermission('CATEGORY_UPDATE')) {
+            <button mat-icon-button matTooltip="{{ 'common.EDIT' | translate }}" (click)="openEditDialog(row)">
+              <mat-icon>edit</mat-icon>
+            </button>
+          }
+          @if (authStore.hasPermission('CATEGORY_UPDATE')) {
+            <button mat-icon-button matTooltip="{{ 'common.TOGGLE_ACTIVE' | translate }}" (click)="toggleActive(row.publicId)">
+              <mat-icon>{{ row.isActive ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+            </button>
+          }
+          @if (authStore.hasPermission('CATEGORY_DELETE')) {
+            <button mat-icon-button matTooltip="{{ 'common.DELETE' | translate }}" (click)="deleteCategory(row.publicId)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+          <div class="empty-state">
+            <mat-icon>inbox</mat-icon>
+            <p>{{ 'common.NO_DATA' | translate }}</p>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    [length]="list().pagination.totalElements"
+    [pageSize]="list().pagination.size"
+    [pageIndex]="list().pagination.page"
+    [pageSizeOptions]="[10, 20, 50, 100]"
+    (page)="onPageChange($event)"
+    showFirstLastButtons
+  />
+</div>

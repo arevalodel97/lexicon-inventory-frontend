@@ -1,0 +1,19 @@
+{
+  "defaultLanguage": "es",
+  "availableLanguages": [
+    {
+      "code": "es",
+      "translationPath": "i18n/es",
+      "displayName": "Español",
+      "flagImagePath": "assets/flags/es.svg",
+      "locale": "es-CO"
+    },
+    {
+      "code": "en",
+      "translationPath": "i18n/en",
+      "displayName": "English",
+      "flagImagePath": "assets/flags/en.svg",
+      "locale": "en-US"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+<div class="register-page">
+  <mat-card class="register-card">
+    <mat-card-header>
+      <mat-card-title>{{ 'auth.REGISTER_TITLE' | translate }}</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (isSubmitting()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+
+      @if (errorKey()) {
+        <div class="error-message">{{ errorKey() }}</div>
+      }
+
+      @if (successKey()) {
+        <div class="success-message">{{ successKey() | translate }}</div>
+      }
+
+      <form (ngSubmit)="register()" #registerForm="ngForm">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'auth.FIRST_NAME' | translate }}</mat-label>
+            <input matInput type="text" [(ngModel)]="firstName" name="firstName" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'auth.LAST_NAME' | translate }}</mat-label>
+            <input matInput type="text" [(ngModel)]="lastName" name="lastName" required />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'auth.USERNAME' | translate }}</mat-label>
+          <input
+            matInput
+            type="text"
+            [(ngModel)]="username"
+            name="username"
+            [placeholder]="'auth.USERNAME_PLACEHOLDER' | translate"
+            minlength="3"
+            required
+          />
+          <mat-hint>{{ 'validation.USERNAME_MIN_LENGTH' | translate }}</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'auth.EMAIL' | translate }}</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            [placeholder]="'auth.EMAIL_PLACEHOLDER' | translate"
+            required
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'auth.PASSWORD' | translate }}</mat-label>
+          <input
+            matInput
+            [type]="hidePassword() ? 'password' : 'text'"
+            [(ngModel)]="password"
+            name="password"
+            [placeholder]="'auth.PASSWORD_PLACEHOLDER' | translate"
+            minlength="8"
+            required
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword.set(!hidePassword())"
+          >
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-hint>{{ 'validation.PASSWORD_MIN_LENGTH' | translate }}</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'auth.CONFIRM_PASSWORD' | translate }}</mat-label>
+          <input
+            matInput
+            [type]="hidePassword() ? 'password' : 'text'"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            required
+          />
+          @if (confirmPassword() && password() !== confirmPassword()) {
+            <mat-error>{{ 'validation.PASSWORDS_MISMATCH' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="full-width"
+          [disabled]="isSubmitting() || !isFormValid()"
+        >
+          {{ 'auth.REGISTER_BUTTON' | translate }}
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <a mat-button [routerLink]="['/auth/login']">
+        {{ 'auth.LOGIN_TITLE' | translate }}
+      </a>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="['/home']">
+        <ion-icon name="arrow-back-outline" slot="icon-only" />
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'mobile.BARCODE_LOOKUP' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item class="search-item">
+    <ion-icon name="barcode-outline" slot="start" />
+    <ion-input
+      [(ngModel)]="barcode"
+      name="barcode"
+      [label]="'products.BARCODE' | translate"
+      placeholder="XXXX-XXXX-XXXX"
+      (keyup.enter)="lookup()"
+      type="text"
+      autofocus
+    />
+    <ion-button slot="end" fill="clear" (click)="lookup()" [disabled]="!barcode()">
+      <ion-icon name="search-outline" slot="icon-only" />
+    </ion-button>
+  </ion-item>
+
+  @if (result().data.status === 'loading') {
+    <ion-spinner class="centered-spinner" />
+  }
+
+  @if (result().barcode && result().data.status === 'error') {
+    <ion-text color="danger" class="centered-text">
+      <p>{{ result().data.error! | translate }}</p>
+    </ion-text>
+  }
+
+  @if (result().data.status === 'success' && result().data.data; as product) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{ product.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-label>{{ 'products.SKU' | translate }}</ion-label>
+            <ion-text slot="end">{{ product.sku }}</ion-text>
+          </ion-item>
+          <ion-item>
+            <ion-label>{{ 'products.CATEGORY' | translate }}</ion-label>
+            <ion-text slot="end">{{ product.categoryName }}</ion-text>
+          </ion-item>
+          <ion-item>
+            <ion-label>{{ 'inventory.CURRENT_STOCK' | translate }}</ion-label>
+            <ion-text slot="end" [color]="product.currentStock <= product.minimumStock ? 'danger' : ''">
+              {{ product.currentStock }}
+            </ion-text>
+          </ion-item>
+          <ion-item>
+            <ion-label>{{ 'products.UNIT_PRICE' | translate }}</ion-label>
+            <ion-text slot="end">{{ product.unitPrice | number:'1.2-2' }}</ion-text>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  }
+</ion-content>

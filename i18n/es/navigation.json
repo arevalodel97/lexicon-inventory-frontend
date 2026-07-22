@@ -1,0 +1,14 @@
+{
+  "HOME": "Inicio",
+  "DASHBOARD": "Dashboard",
+  "PRODUCTS": "Productos",
+  "CATEGORIES": "Categorías",
+  "INVENTORY": "Inventario",
+  "USERS": "Usuarios",
+  "ROLES": "Roles",
+  "PERMISSIONS": "Permisos",
+  "SETTINGS": "Configuración",
+  "PROFILE": "Perfil",
+  "ADMINISTRATION": "Administración",
+  "OPERATIONS": "Operaciones"
+}

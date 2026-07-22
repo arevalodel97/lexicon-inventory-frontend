@@ -1,0 +1,82 @@
+<div class="page-wrapper">
+  <button mat-button [routerLink]="['/products']" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+    {{ 'common.BACK' | translate }}
+  </button>
+
+  @if (detail().data.status === 'loading') {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (detail().data.status === 'error') {
+    <div class="error-banner">
+      <mat-icon>error</mat-icon>
+      <span>{{ detail().data.error! | translate }}</span>
+    </div>
+  }
+
+  @if (detail().data.status === 'success' && detail().data.data; as product) {
+    <div class="detail-grid">
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>{{ product.name }}</mat-card-title>
+          <mat-card-subtitle>{{ product.sku }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="detail-section">
+            <h4>{{ 'products.DETAILS' | translate }}</h4>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'products.BARCODE' | translate }}</span>
+              <span>{{ product.barcode || '-' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'products.DESCRIPTION' | translate }}</span>
+              <span>{{ product.description || '-' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'products.CATEGORY' | translate }}</span>
+              <span>{{ product.categoryName }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'products.UNIT_OF_MEASURE' | translate }}</span>
+              <span>{{ product.unitOfMeasure }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'products.SALE_PRICE' | translate }}</span>
+              <span>{{ product.unitPrice | number:'1.2-2' }}</span>
+            </div>
+          </div>
+
+          <mat-divider />
+
+          <div class="detail-section">
+            <h4>{{ 'inventory.STOCK_INFO' | translate }}</h4>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'inventory.CURRENT_STOCK' | translate }}</span>
+              <span [class.low-stock]="isLowStock()">{{ product.currentStock }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'products.MINIMUM_STOCK' | translate }}</span>
+              <span>{{ product.minimumStock }}</span>
+            </div>
+          </div>
+
+          <mat-divider />
+
+          <div class="detail-section">
+            <div class="detail-row">
+              <span class="detail-label">{{ 'common.STATUS' | translate }}</span>
+              <span class="status-chip" [class.active]="product.isActive" [class.inactive]="!product.isActive">
+                {{ product.isActive ? ('common.ACTIVE' | translate) : ('common.INACTIVE' | translate) }}
+              </span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">{{ 'products.CREATED_AT' | translate }}</span>
+              <span>{{ product.createdAt | date:'medium' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

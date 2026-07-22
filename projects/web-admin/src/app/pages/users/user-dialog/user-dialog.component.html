@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>{{ isEditing ? ('common.EDIT' | translate) : ('users.CREATE_USER' | translate) }}</h2>
+<mat-dialog-content>
+  @if (isSubmitting()) { <mat-progress-bar mode="indeterminate" class="loading-bar" /> }
+  <div class="form-row">
+    <mat-form-field appearance="outline"><mat-label>{{ 'auth.FIRST_NAME' | translate }}</mat-label><input matInput [(ngModel)]="firstName" required /></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>{{ 'auth.LAST_NAME' | translate }}</mat-label><input matInput [(ngModel)]="lastName" required /></mat-form-field>
+  </div>
+  @if (!isEditing) { <mat-form-field appearance="outline" class="full-width"><mat-label>{{ 'auth.USERNAME' | translate }}</mat-label><input matInput [(ngModel)]="username" required /></mat-form-field> }
+  <mat-form-field appearance="outline" class="full-width"><mat-label>{{ 'auth.EMAIL' | translate }}</mat-label><input matInput type="email" [(ngModel)]="email" required /></mat-form-field>
+  @if (!isEditing) { <mat-form-field appearance="outline" class="full-width"><mat-label>{{ 'auth.PASSWORD' | translate }}</mat-label><input matInput type="password" [(ngModel)]="password" required /></mat-form-field> }
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'navigation.ROLES' | translate }}</mat-label>
+    <mat-select [(ngModel)]="rolePublicIds" multiple required>
+      @for (r of roles(); track r.publicId) { <mat-option [value]="r.publicId">{{ r.name }}</mat-option> }
+    </mat-select>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>{{ 'common.CANCEL' | translate }}</button>
+  <button mat-raised-button color="primary" [disabled]="isSubmitting() || !isFormValid()" (click)="submit()">{{ 'common.SAVE' | translate }}</button>
+</mat-dialog-actions>

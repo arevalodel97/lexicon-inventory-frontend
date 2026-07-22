@@ -1,0 +1,11 @@
+{
+  "WELCOME": "Operaciones de Inventario",
+  "HOME": "Inicio",
+  "SCAN": "Escanear",
+  "MOVEMENTS": "Movimientos",
+  "BARCODE_LOOKUP": "Buscar Código",
+  "NEW_MOVEMENT": "Nuevo Movimiento",
+  "PRODUCT_FOUND": "Producto encontrado",
+  "PRODUCT_NOT_FOUND": "Producto no encontrado",
+  "SCAN_BARCODE": "Escanear Código de Barras"
+}
